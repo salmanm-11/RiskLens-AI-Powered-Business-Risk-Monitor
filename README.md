@@ -2,7 +2,7 @@
 
 RiskLens helps a finance team decide which monthly movements deserve a closer look. It pairs an India economic case study with a browser dashboard for your own indicators. You can inspect the data, compare forecasts and generate a management brief.
 
-[Source code](https://github.com/salmanm-11/RiskLens-AI-Powered-Business-Risk-Monitor/tree/risklens-dashboard) · [Quick start](#quick-start) · [Screenshot tour](#screenshot-tour) · [Methods and results](#methods-and-results) · [Technology](#technology) · [Example CSV](docs/examples/monthly-business.csv)
+[Source code](https://github.com/salmanm-11/RiskLens-AI-Powered-Business-Risk-Monitor/tree/main) · [Quick start](#quick-start) · [Screenshot tour](#screenshot-tour) · [Methods and results](#methods-and-results) · [Technology](#technology) · [Example CSV](docs/examples/monthly-business.csv)
 
 ![RiskLens dashboard showing five Indian economic indicators, a CPI forecast, business pressure and model scores](docs/screenshots/overview.png)
 
@@ -12,18 +12,18 @@ RiskLens helps a finance team decide which monthly movements deserve a closer lo
 
 ## Quick start
 
-The application lives on the **[risklens-dashboard branch](https://github.com/salmanm-11/RiskLens-AI-Powered-Business-Risk-Monitor/tree/risklens-dashboard)**. The default branch contains this guide, screenshots and an example file.
+The application lives on the **[main branch](https://github.com/salmanm-11/RiskLens-AI-Powered-Business-Risk-Monitor/tree/main)**. The default branch contains this guide, screenshots and an example file.
 
-**Without Python** · Download [RiskLens.html](https://github.com/salmanm-11/RiskLens-AI-Powered-Business-Risk-Monitor/raw/refs/heads/risklens-dashboard/RiskLens.html) and open it in a modern browser. Charts, file analysis and the rule-based brief work offline. Gemini needs a server.
+**Without Python** · Download [RiskLens.html](https://github.com/salmanm-11/RiskLens-AI-Powered-Business-Risk-Monitor/raw/refs/heads/main/RiskLens.html) and open it in a modern browser. Charts, file analysis and the rule-based brief work offline. Gemini needs a server.
 
 **With Python 3.12** · Clone the application branch and install the dependencies.
 
 ```bash
-git clone --branch risklens-dashboard https://github.com/salmanm-11/RiskLens-AI-Powered-Business-Risk-Monitor.git
+git clone https://github.com/salmanm-11/RiskLens-AI-Powered-Business-Risk-Monitor.git
 cd RiskLens-AI-Powered-Business-Risk-Monitor
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-analytics.txt
 ```
 
 On Windows PowerShell, use `.\.venv\Scripts\Activate.ps1` for activation.
@@ -33,6 +33,12 @@ On Windows PowerShell, use `.\.venv\Scripts\Activate.ps1` for activation.
 | Browser dashboard with uploads and optional server-side Gemini | `python -m uvicorn server:app --host 127.0.0.1 --port 8000` | [localhost:8000](http://127.0.0.1:8000) |
 | Streamlit with the Python statistical and forecasting pipeline | `python -m streamlit run app.py` | [localhost:8501](http://localhost:8501) |
 | Automated tests with simulated Gemini responses | `python -m unittest discover` | Terminal |
+
+### Vercel deployment
+
+Use the FastAPI preset with the repository root and Python 3.12. Vercel installs only `requirements.txt` and serves `index.py`, which imports the API from `server.py`. Keep `RiskLens.html` beside the server. Browser uploads run locally. The optional Gemini endpoint reads `GEMINI_API_KEY` from server environment variables. Configure access controls and usage limits before enabling it on a public deployment.
+
+For Streamlit and tests, install `requirements-analytics.txt` locally. It includes the web requirements. The Streamlit entry point and offline analytics dependencies are excluded from deployment.
 
 ## Screenshot tour
 
@@ -187,7 +193,7 @@ The six-month forecast recursively feeds predictions back into the model. The sc
 
 ## Data sources
 
-The [monthly CSV](https://github.com/salmanm-11/RiskLens-AI-Powered-Business-Risk-Monitor/blob/risklens-dashboard/data/monthly.csv) contains 276 observations per series from FRED at the Federal Reserve Bank of St. Louis.
+The [monthly CSV](https://github.com/salmanm-11/RiskLens-AI-Powered-Business-Risk-Monitor/blob/main/data/monthly.csv) contains 276 observations per series from FRED at the Federal Reserve Bank of St. Louis.
 
 | Field | Series | Business question |
 |---|---|---|
@@ -215,7 +221,7 @@ Back up `data/monthly.csv` before running `python pipeline.py`. It replaces the 
 | `app.py` | Streamlit interface and sample analysis |
 | `RiskLens.html` | Bundled dashboard, offline sample and local importer |
 | `server.py` | FastAPI entry point and Gemini proxy |
-| `requirements.txt` | Pinned Python dependencies |
+| `requirements.txt`, `requirements-analytics.txt` | Web runtime and full local analytics environment |
 | `test_project.py`, `test_server.py` | Analytics, interface and API tests |
 | `docs/` | Reproducible example and screenshot gallery |
 

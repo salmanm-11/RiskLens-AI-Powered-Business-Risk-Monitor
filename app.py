@@ -41,7 +41,7 @@ with st.sidebar:
     st.download_button('Download data',FILE.read_bytes(),'monthly.csv')
     buf=io.BytesIO()
     with zipfile.ZipFile(buf,'w',zipfile.ZIP_DEFLATED) as archive:
-        for name in ['app.py','server.py','test_server.py','.gitignore','analytics.py','pipeline.py','test_project.py','requirements.txt','README.md','data/monthly.csv','RiskLens.html']:
+        for name in ['app.py','server.py','test_server.py','.gitignore','analytics.py','pipeline.py','test_project.py','requirements.txt','requirements-analytics.txt','index.py','.python-version','.vercelignore','README.md','data/monthly.csv','RiskLens.html']:
             path=FILE.parents[1]/name
             if path.exists(): archive.write(path,'RiskLens/'+name)
     st.download_button('Download project',buf.getvalue(),'RiskLens.zip')
