@@ -1,0 +1,7 @@
+.env*
+.streamlit/secrets.toml
+*.duckdb*
+__pycache__/
+.venv/
+*.pem
+*.key
